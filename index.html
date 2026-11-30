@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#04070d"><title>Rengøringsplan • Nikolaj, Jonas & Jacob</title>
+<meta name="theme-color" content="#04070d"><title>TEST • Rengøringsplan</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#15293f;background:#f4f7fb;font-size:17px}*{box-sizing:border-box}body{margin:0}button{font:inherit;cursor:pointer;touch-action:manipulation}header{background:#12253b;color:white;padding:24px max(22px,env(safe-area-inset-right)) 23px max(22px,env(safe-area-inset-left))}header .inner,main{max-width:1280px;margin:auto}h1{margin:0;font-size:clamp(25px,4vw,36px)}header p{margin:8px 0 0;color:#c3d2e5;font-size:15px}main{padding:24px 20px 65px}.panel{background:#fff;border-radius:21px;padding:24px;box-shadow:0 3px 18px #12253b0c;margin-bottom:22px}.topline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}h2{font-size:23px;margin:0}h3{font-size:18px;margin:0 0 12px}.muted{color:#64758a}.small{font-size:14px}.nav{display:flex;gap:9px;align-items:center}.nav button,.outline{background:#edf2f8;border:1px solid #d6e0ec;border-radius:11px;color:#17344f;min-height:48px;padding:10px 16px;font-weight:650}.nav button:active,.outline:active{background:#d9e4f2}.weekmeta{font-size:clamp(20px,2.6vw,30px);font-weight:700;margin:17px 0 4px;color:#b5c5d8}.weeklead{font-size:clamp(54px,9vw,96px);line-height:0.95;font-weight:900;letter-spacing:-0.03em;margin:8px 0 6px}.weeklead .label{display:block;font-size:clamp(18px,2.5vw,28px);letter-spacing:0;text-transform:uppercase;color:#9ecbff;margin-bottom:10px}.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin-top:20px}.check{border:2px solid #d4dfe9;background:#f8fafc;border-radius:16px;padding:16px;min-height:86px;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;color:#172d42}.check .name{font-weight:750;font-size:20px}.check .action{font-size:16px;font-weight:750;margin-left:auto;color:#17548a}.check.done .action{color:#137443}.check .mark{height:34px;width:34px;flex:none;border:2px solid #a6b6c7;border-radius:10px;display:grid;place-items:center;font-size:25px;background:white}.check.done{background:#e7f7ee;border-color:#39a76a}.check.done .mark{background:#16854b;color:#fff;border-color:#16854b}.check:focus-visible,.weekbox:focus-visible{outline:3px solid #327ff0;outline-offset:3px}.helper{margin:18px 0 0;color:#566f86;font-size:14px}.legend{display:flex;flex-wrap:wrap;gap:15px;margin:16px 0 20px;color:#566f86;font-size:14px}.dot{display:inline-block;height:11px;width:11px;border-radius:3px;margin-right:5px;background:#dde5ee}.dot.complete{background:#249b60}.dot.partial{background:#efbd5c}.years{display:flex;gap:12px;align-items:center}.years strong{min-width:70px;text-align:center;font-size:23px}.yeargrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}.weekbox{position:relative;text-align:left;padding:12px 10px;min-height:105px;background:#f6f8fb;color:#15293f;border:2px solid #e0e6ed;border-radius:13px;display:flex;flex-direction:column;gap:6px}.weekbox .num{font-size:16px;font-weight:800}.weekbox .who{font-size:13px;word-break:break-word}.weekbox .status{font-size:12px;font-weight:700;margin-top:auto;color:#61738a}.weekbox.complete{background:#e6f7ed;border-color:#4baa79}.weekbox.complete .status{color:#197348}.weekbox.partial{background:#fff5df;border-color:#e5b451}.weekbox.partial .status{color:#855f0b}.weekbox.selected{outline:3px solid #365fa2;outline-offset:1px}.weekbox.thisweek .num:after{content:' • Nu';font-size:11px;color:#2858a3}.summary{font-size:15px;font-weight:700;color:#526a80;margin-top:15px}.notice{font-size:14px;color:#65788b;line-height:1.6}.empty{color:#8da0af}@media(max-width:780px){.yeargrid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:480px){main{padding:15px 12px 35px}.panel{padding:18px;border-radius:17px}.yeargrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.weekbox{min-height:95px;padding:10px 8px}.weekbox .who{font-size:12px}.weekmeta{font-size:18px}.weeklead{font-size:48px}.nav button{padding:10px 12px}}
 .tabs{display:flex;gap:12px;margin-bottom:20px}.tab{flex:1;border:2px solid #d6e0ec;background:#fff;color:#17344f;border-radius:14px;font-weight:750;font-size:20px;min-height:64px;padding:12px}.tab.active{background:#173e67;color:#fff;border-color:#173e67}.page[hidden]{display:none!important}@media(max-width:480px){.tab{font-size:17px;min-height:58px}}
@@ -419,17 +419,17 @@ header p{color:#9dc8ff}
 @media(max-width:700px){.graph-caption{font-size:14px}.graph-svg{min-width:760px}}
 
 
-/* Slope-like neon graph: green above zero, red for uncompleted past weeks */
+/* Cyan above zero, red below zero */
 .graph-svg{min-width:1050px}
 .graph-wrap{background:radial-gradient(ellipse at 50% 30%,#061524 0%,#02060b 67%,#000204 100%);border-color:#177aa0;box-shadow:inset 0 0 35px #0eacff20,0 0 20px #006a9a16}
 .graph-grid{stroke:#159eff38;stroke-width:1}
 .graph-zero{stroke:#78cfff;stroke-width:2;filter:drop-shadow(0 0 4px #49b3f7)}
 .graph-axis{stroke:#5ab7ff;stroke-width:2}
 .graph-trace{fill:none;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px currentColor)}
-.graph-trace.positive{stroke:#3aff80;color:#37fa7c}
+.graph-trace.positive{stroke:#00e5ef;color:#00e5ef}
 .graph-trace.negative{stroke:#ff414d;color:#ff414d}
 .graph-node{stroke-width:2.4;filter:drop-shadow(0 0 5px currentColor)}
-.graph-node.positive{fill:#b5ffc7;stroke:#3aff80;color:#3aff80}
+.graph-node.positive{fill:#c0fbff;stroke:#00e5ef;color:#00e5ef}
 .graph-node.negative{fill:#ffadb4;stroke:#ff414d;color:#ff414d}
 .graph-tick-negative{fill:#ff737c;font-size:15px;font-weight:750}
 .graph-caption{line-height:1.55}
@@ -457,16 +457,27 @@ header p{color:#9dc8ff}
 .graph-axis-text{fill:#b5c3d0;font-size:15px;font-weight:500}
 .graph-small{fill:#8c9aaa;font-size:13px;font-weight:500}
 .graph-chart-line{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.graph-chart-line.positive{stroke:#17be82}
+.graph-chart-line.positive{stroke:#00e5ef}
 .graph-chart-line.negative{stroke:#ef5864}
 .graph-area-positive{fill:url(#greenGradient);stroke:none}
 .graph-area-negative{fill:url(#redGradient);stroke:none}
-.graph-latest{fill:#17be82;stroke:#0b1017;stroke-width:3}
+.graph-latest{fill:#00e5ef;stroke:#0b1017;stroke-width:3}
 .graph-latest.negative{fill:#ef5864}
 .graph-tick-negative{fill:#ed7d86;font-size:14px;font-weight:500}
 .graph-wrap:focus-within{outline:2px solid #4b9fc2}
 @media (max-width:700px){.graph-svg{min-width:0!important}.graph-caption{font-size:13px}}
 
+/* A single continuous Nordnet-style accumulated price line */
+.graph-cumulative-line{fill:none;stroke:url(#cumulativeStroke);stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}
+
+/* Annual overview: missing checkmarks are clearly red. */
+.weekbox:not(.complete):not(.partial){border-color:rgba(255,87,102,.54)!important}
+.weekbox:not(.complete):not(.partial) .status{color:#ff6775!important;font-weight:800}
+.legend span:last-child{color:#ff6775;font-weight:750}
+.legend span:last-child .dot{background:#ff5868;box-shadow:0 0 8px rgba(255,65,84,.45)}
+
+
+@media (min-width:900px){.header-row .tab{padding-left:12px;padding-right:12px;font-size:15px}}
 </style>
 </head>
 <body><header><div class="inner header-row"><div class="brand"><h1>🧹 Rengøringsplan</h1><p>Nikolaj · Jonas · Jacob · Fælles hver fjerde uge</p></div><nav class="tabs" aria-label="Sider"><button id="tab-week" class="tab active" type="button" aria-selected="true">Ugens rengøring</button><button id="tab-year" class="tab" type="button" aria-selected="false">Årsoversigt</button><button id="tab-graph" class="tab" type="button" aria-selected="false">Graf</button></nav></div></header>
@@ -479,7 +490,7 @@ header p{color:#9dc8ff}
 <p><strong>Stue/altan/gang:</strong> aftørring af overflader og oprydning, sko på plads</p>
 </section><p class="helper" id="save-note" aria-live="polite" hidden></p></section></div>
 <div class="page" id="page-year" hidden><section class="panel"><div class="topline"><h2>Årsoversigt</h2><div class="years"><button class="outline" type="button" id="year-prev" aria-label="Forrige år">←</button><strong id="year-label"></strong><button class="outline" type="button" id="year-next" aria-label="Næste år">→</button></div></div><div class="legend"><span><i class="dot complete"></i>Færdig</span><span><i class="dot partial"></i>Delvist færdig</span><span><i class="dot"></i>Ikke krydset af</span></div><div class="yeargrid" id="year-grid"></div><div class="summary" id="year-summary"></div><p class="notice">Tryk på en uge for at se eller ændre krydserne. Alle kryds gemmes automatisk på denne iPad i den browser, I bruger. De synkroniseres ikke til andre enheder. Undgå privat browsing og at slette hjemmesidedata.</p></section></div>
-<div class="page" id="page-graph" hidden><section class="panel"><div class="topline"><h2>Graf</h2><div class="years"><button class="outline" type="button" id="graph-prev" aria-label="Forrige år">←</button><strong id="graph-label"></strong><button class="outline" type="button" id="graph-next" aria-label="Næste år">→</button></div></div><div class="graph-panel"><div class="graph-caption">Uger på X-aksen · krydser på Y-aksen · maks <strong>3x</strong>. Uafsluttede tidligere uger vises som rødt minus for manglende kryds.</div><div id="graph-wrap" class="graph-wrap" aria-label="Graf over uger og krydser"></div><div id="graph-summary" class="summary"></div></div></section></div>
+<div class="page" id="page-graph" hidden><section class="panel"><div class="topline"><h2>Graf</h2><div class="years"><button class="outline" type="button" id="graph-prev" aria-label="Forrige år">←</button><strong id="graph-label"></strong><button class="outline" type="button" id="graph-next" aria-label="Næste år">→</button></div></div><div class="graph-panel"><div class="graph-caption">Akkumuleret udvikling som en aktiekurs · 1 kryds = +1x, 2 = +2x, 3 = +3x, 0 kryds i en afsluttet uge = −3x. Turkis ved og over 0, rød under 0.</div><div id="graph-wrap" class="graph-wrap" aria-label="Graf over uger og krydser"></div><div id="graph-summary" class="summary"></div></div></section></div>
 </main>
 <div id="win-overlay" class="win-overlay" role="status" aria-live="assertive" aria-atomic="true" hidden>
   <div class="win-burst" aria-hidden="true"></div><div class="win-text">BIG WIN</div><div class="win-sub">3 AF 3 KLARET!</div>
@@ -587,67 +598,79 @@ function renderYear(){$('year-label').textContent=year;const grid=$('year-grid')
 function renderGraph(){
  $('graph-label').textContent=year;
  const wrap=$('graph-wrap');
- const total=Math.round((weekStart(year+1,1)-weekStart(year,1))/millis);
  const current=monday(new Date());
- const values=[];let complete=0,overdue=0;
- for(let w=1;w<=total;w++){
-   const date=weekStart(year,w), s=status(date);
-   const future=date.getTime()>current.getTime()||date.getTime()<anchor;
-   const past=date.getTime()<current.getTime();
-   const value=future?null:past&&s.count<3?-(3-s.count):s.count;
-   values.push({week:w,value,count:s.count,person:cycle(date)});
-   if(!future&&s.count===3)complete++;
-   if(past&&s.count<3)overdue++;
+ let running=0,complete=0,overdue=0;
+ const yearStart=weekStart(year,1), nextYear=weekStart(year+1,1);
+ function weeklyChange(date){
+  const s=status(date);
+  return s.count===0 ? -3 : s.count;
  }
- // X = ISO week; Y = completed checks / missed checks (-3 .. +3).
- const width=1200,height=510,left=24,right=68,top=22,bottom=52;
+ // Earlier weeks feed into the accumulated score. Unchecked future weeks cost 0.
+ // Future weeks with checkmarks count immediately, including across year boundaries.
+ for(let t=anchor;t<yearStart.getTime();t+=millis){
+  const d=new Date(t),s=status(d),isPast=t<current.getTime();
+  if(isPast || s.count>0) running+=(s.count===0&&isPast?-3:s.count);
+ }
+ const previousScore=running;
+ const points=[];
+ let lastWeekToPlot=current.getTime();
+ // Extend the chart to the last future week with any checkmarks.
+ for(let t=Math.max(anchor,yearStart.getTime());t<nextYear.getTime();t+=millis){
+  if(status(new Date(t)).count>0) lastWeekToPlot=Math.max(lastWeekToPlot,t);
+ }
+ for(let t=Math.max(anchor,yearStart.getTime());t<nextYear.getTime() && t<=lastWeekToPlot;t+=millis){
+  const date=new Date(t),s=status(date),isPast=t<current.getTime();
+  const change=s.count===0?(isPast?-3:0):s.count;
+  running+=change;
+  if(s.count===3)complete++;
+  if(isPast&&s.count<3)overdue++;
+  points.push({week:iso(date).week,value:running,count:s.count,change,person:cycle(date)});
+ }
+ const width=1200,height=510,left=38,right=90,top=25,bottom=52;
  const plotW=width-left-right,plotH=height-top-bottom;
- const x=w=>left+((w-1)/Math.max(1,total-1))*plotW;
- const y=v=>top+((3-v)/6)*plotH;
+ // Keep the entire ISO year visible, including future weeks.
+ // Only draw the actual recorded history; never treat future weeks as missed.
+ const weeksInYear=Math.round((nextYear.getTime()-yearStart.getTime())/millis);
+ const startWeek=1, endWeek=weeksInYear;
+ const history=points.length
+   ? [{week:Math.max(1,points[0].week-1),value:year===2026?0:previousScore},...points]
+   : [];
+ const values=history.map(p=>p.value);
+ const rawMin=Math.min(0,...values),rawMax=Math.max(0,...values);
+ const spread=Math.max(6,rawMax-rawMin);
+ const padY=Math.max(2,Math.ceil(spread*.16));
+ const minVal=Math.floor((rawMin-padY)/3)*3;
+ const maxVal=Math.ceil((rawMax+padY)/3)*3;
+ const x=w=>left+((w-startWeek)/Math.max(1,endWeek-startWeek))*plotW;
+ const y=v=>top+((maxVal-v)/(maxVal-minVal))*plotH;
  const baseline=y(0);
- const rows=[`<svg class="graph-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Graf med uger vandret og krydser lodret, med grøn kurve over nul og rød under nul."><defs><linearGradient id="greenGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1abc83" stop-opacity=".28"/><stop offset="100%" stop-color="#1abc83" stop-opacity=".015"/></linearGradient><linearGradient id="redGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ed5b65" stop-opacity=".02"/><stop offset="100%" stop-color="#ed5b65" stop-opacity=".28"/></linearGradient></defs>`];
- // A restrained grid with the value scale on the right, like a financial chart.
- for(let v=-3;v<=3;v++){
-   const yy=y(v);
-   rows.push(`<line x1="${left}" y1="${yy}" x2="${width-right}" y2="${yy}" class="${v===0?'graph-zero':'graph-grid'}"/>`);
-   rows.push(`<text x="${width-right+14}" y="${yy+5}" class="${v<0?'graph-tick-negative':'graph-axis-text'}">${v}x</text>`);
+ const svg=[`<svg class="graph-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Akkumuleret graf med én sammenhængende kurslinje fra 0 til de seneste registrerede uger">`];
+ const zeroPct=Math.max(0,Math.min(100,(baseline-top)/plotH*100));
+ svg.push(`<defs><linearGradient id="cumulativeStroke" x1="0" y1="${top}" x2="0" y2="${height-bottom}" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00e5ef"/><stop offset="${zeroPct}%" stop-color="#00e5ef"/><stop offset="${zeroPct}%" stop-color="#ef5864"/><stop offset="100%" stop-color="#ef5864"/></linearGradient></defs>`);
+ const step=Math.max(1,Math.ceil((maxVal-minVal)/7));
+ for(let v=Math.ceil(minVal/step)*step;v<=maxVal;v+=step){
+  const yy=y(v);
+  svg.push(`<line x1="${left}" y1="${yy}" x2="${width-right}" y2="${yy}" class="${v===0?'graph-zero':'graph-grid'}"/>`);
+  svg.push(`<text x="${width-right+14}" y="${yy+5}" class="${v<0?'graph-tick-negative':'graph-axis-text'}">${v>0?'+':''}${v}x</text>`);
  }
- for(let w=1;w<=total;w++){
-   if(w!==1&&w!==total&&(w-1)%5!==0)continue;
-   const xx=x(w);
-   rows.push(`<line x1="${xx}" y1="${top}" x2="${xx}" y2="${height-bottom}" class="graph-grid"/>`);
-   rows.push(`<text x="${xx}" y="${height-23}" text-anchor="middle" class="graph-small">${w}</text>`);
+ // Show consistent week labels across the whole year, not just data weeks.
+ for(let w=1;w<=weeksInYear;w++){
+  const xx=x(w);
+  if(w===1||w===weeksInYear||w%4===0){
+   svg.push(`<line x1="${xx}" y1="${top}" x2="${xx}" y2="${height-bottom}" class="graph-grid"/>`);
+   svg.push(`<text x="${xx}" y="${height-23}" text-anchor="middle" class="graph-small">${w}</text>`);
+  }
  }
- // Each line segment is clipped at zero, ensuring green above and red below.
- // Area is drawn towards zero with a low-opacity gradient, financial-chart style.
- const parts=[];
- for(let i=1;i<values.length;i++){
-   const a=values[i-1],b=values[i];
-   if(a.value===null||b.value===null)continue;
-   const segment=(ax,ay,bx,by,v)=>{
-     if(Math.abs(bx-ax)<.001)return;
-     const cls=v<0?'negative':'positive';
-     rows.push(`<path d="M ${ax.toFixed(2)} ${baseline.toFixed(2)} L ${ax.toFixed(2)} ${ay.toFixed(2)} L ${bx.toFixed(2)} ${by.toFixed(2)} L ${bx.toFixed(2)} ${baseline.toFixed(2)} Z" class="graph-area-${cls}"/>`);
-     parts.push(`<path d="M ${ax.toFixed(2)} ${ay.toFixed(2)} L ${bx.toFixed(2)} ${by.toFixed(2)}" class="graph-chart-line ${cls}"/>`);
-   };
-   if((a.value<0)!==(b.value<0)&&a.value!==0&&b.value!==0){
-     const ratio=(0-a.value)/(b.value-a.value),crossX=x(a.week)+(x(b.week)-x(a.week))*ratio;
-     segment(x(a.week),y(a.value),crossX,baseline,a.value);
-     segment(crossX,baseline,x(b.week),y(b.value),b.value);
-   }else segment(x(a.week),y(a.value),x(b.week),y(b.value),a.value<0||b.value<0?-1:1);
+ if(history.length>1){
+  const path='M '+history.map((p,i)=>`${i?'L ':''}${x(p.week).toFixed(2)} ${y(p.value).toFixed(2)}`).join(' ');
+  svg.push(`<path d="${path}" class="graph-cumulative-line"/>`);
+  const latest=history[history.length-1];
+  svg.push(`<circle cx="${x(latest.week)}" cy="${y(latest.value)}" r="6" class="graph-latest ${latest.value<0?'negative':''}"><title>Uge ${latest.week}: samlet ${latest.value}x</title></circle>`);
  }
- rows.push(...parts);
- const latest=values.filter(v=>v.value!==null).at(-1);
- if(latest){
-  rows.push(`<circle cx="${x(latest.week)}" cy="${y(latest.value)}" r="6" class="graph-latest ${latest.value<0?'negative':''}"><title>Uge ${latest.week}: ${latest.count} af 3 kryds</title></circle>`);
-  rows.push(`<line x1="${x(latest.week)}" y1="${top}" x2="${x(latest.week)}" y2="${height-bottom}" stroke="#627586" stroke-opacity=".3" stroke-dasharray="3 6"/>`);
- }
- rows.push(`<text x="${(left+width-right)/2}" y="${height-6}" text-anchor="middle" class="graph-small">Uger</text>`);
- rows.push('</svg>');
- wrap.innerHTML=rows.join('');
- $('graph-summary').textContent=`${complete} uger fuldført · ${overdue} overskredne uger med manglende kryds. Grøn kurve = kryds sat; rød kurve under 0 = manglende kryds fra tidligere uger.`;
+ svg.push(`<text x="${(left+width-right)/2}" y="${height-6}" text-anchor="middle" class="graph-small">Uger</text></svg>`);
+ wrap.innerHTML=svg.join('');
+ $('graph-summary').textContent=`Samlet score: ${running>0?'+':''}${running}x · ${complete} fuldførte uger i ${year} · ${overdue} tidligere uger med manglende kryds.`;
 }
-
 function render(){year=iso(selected).year;renderWeek();renderYear();renderGraph()}
 // Return to the current week's large-name home view after one hour without interaction.
 const idleLimitMs=60*60*1000;
