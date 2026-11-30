@@ -605,20 +605,17 @@ function renderGraph(){
   const s=status(date);
   return s.count===0 ? -3 : s.count;
  }
- // Earlier weeks feed into the accumulated score. Unchecked future weeks cost 0.
- // Future weeks with checkmarks count immediately, including across year boundaries.
- for(let t=anchor;t<yearStart.getTime();t+=millis){
+ // Score is based only on the current and completed weeks.
+ // Future checkmarks are visible in the week view, but never affect the graph.
+ for(let t=anchor;t<yearStart.getTime() && t<=current.getTime();t+=millis){
   const d=new Date(t),s=status(d),isPast=t<current.getTime();
-  if(isPast || s.count>0) running+=(s.count===0&&isPast?-3:s.count);
+  running+=(s.count===0&&isPast?-3:s.count);
  }
  const previousScore=running;
  const points=[];
- let lastWeekToPlot=current.getTime();
- // Extend the chart to the last future week with any checkmarks.
- for(let t=Math.max(anchor,yearStart.getTime());t<nextYear.getTime();t+=millis){
-  if(status(new Date(t)).count>0) lastWeekToPlot=Math.max(lastWeekToPlot,t);
- }
- for(let t=Math.max(anchor,yearStart.getTime());t<nextYear.getTime() && t<=lastWeekToPlot;t+=millis){
+ // The plotted line always stops at this week's position, even when
+ // someone has already ticked boxes in a future week.
+ for(let t=Math.max(anchor,yearStart.getTime());t<nextYear.getTime() && t<=current.getTime();t+=millis){
   const date=new Date(t),s=status(date),isPast=t<current.getTime();
   const change=s.count===0?(isPast?-3:0):s.count;
   running+=change;
@@ -675,6 +672,23 @@ function render(){year=iso(selected).year;renderWeek();renderYear();renderGraph(
 // Return to the current week's large-name home view after one hour without interaction.
 const idleLimitMs=60*60*1000;
 let lastInteractionAt=Date.now();
+// Only erase checkmarks for weeks AFTER this week's Monday.
+// Keep the current week's and every earlier week's saved checkmarks.
+function clearFutureCheckmarks(){
+ const currentKey=dayString(monday(new Date()));
+ const prefix='rengoering-v3:';
+ const toRemove=[];
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i);
+   if(k && k.startsWith(prefix) && /^\d{4}-\d{2}-\d{2}$/.test(k.slice(prefix.length)) && k.slice(prefix.length)>currentKey){
+    toRemove.push(k);
+   }
+  }
+  toRemove.forEach(k=>localStorage.removeItem(k));
+ }catch(e){ /* Storage may be disabled in private browsing. */ }
+ return toRemove.length;
+}
 function markInteraction(){lastInteractionAt=Date.now()}
 ['pointerdown','keydown','touchstart','wheel','scroll'].forEach(eventName=>{
  window.addEventListener(eventName,markInteraction,{passive:true});
@@ -683,6 +697,7 @@ function checkIdleReturn(){
  if(Date.now()-lastInteractionAt<idleLimitMs)return;
  // Reset first so ongoing checks do not repeatedly jump the page.
  lastInteractionAt=Date.now();
+ clearFutureCheckmarks();
  followCurrentWeek=true;
  selected=monday(new Date());
  lastRealMonday=dayString(selected);
