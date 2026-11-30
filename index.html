@@ -259,12 +259,74 @@ button:focus-visible{outline:3px solid #a6d0ff;outline-offset:3px}
  #selected-section .area-check-row .check .name{font-size:clamp(18px,2vw,24px)}
 }
 @media (max-width:500px){#selected-section .area-check-row .check{padding:10px 8px;min-height:60px}#selected-section .area-check-row .check .name{font-size:14px}#selected-section .area-check-row .check .mark{width:28px;height:28px;font-size:21px}}
+
+/* Remove the unused vertical gap above the giant name on iPad landscape. */
+@media (min-width:900px) and (orientation:landscape){
+  #selected-section .weeklead{
+    margin-top:clamp(-85px,-6vw,-45px);
+    margin-bottom:clamp(-52px,-3.5vw,-25px);
+  }
+}
+
+/* Ensure week navigation remains clickable even when giant name overlaps visually. */
+#selected-section .topline{position:relative;z-index:10}
+#selected-section .nav{position:relative;z-index:11}
+#selected-section .nav button{position:relative;z-index:12;pointer-events:auto}
+#selected-section .weeklead{position:relative;z-index:1;pointer-events:none}
+#selected-section #week-dates{position:relative;z-index:2;margin-top:22px}
+@media (min-width:900px) and (orientation:landscape){
+ #selected-section #week-dates{margin-top:30px}
+}
+
+/* Date beside "Har ugen" in the heading, not below the name. */
+#selected-section .week-heading #week-dates{
+  position:static;
+  margin:0;
+  font-size:clamp(15px,1.65vw,20px);
+  font-weight:500;
+  white-space:nowrap;
+  color:#b5c5d8;
+}
+@media (min-width:900px) and (orientation:landscape){
+ #selected-section{grid-template-areas:"topline" "lead" "checks" "tasks";}
+ #selected-section .week-heading #week-dates{margin:0}
+}
+
+/* Keep the three checkboxes safely below oversized name on landscape iPad. */
+@media (min-width:900px) and (orientation:landscape){
+  #selected-section .checks{margin-top:clamp(44px,5vw,80px)}
+}
+
+/* Stable hero: every name reserves exactly the same vertical space. */
+@media (min-width:900px) and (orientation:landscape){
+  #selected-section .weeklead{
+    margin:0;
+    height:clamp(365px,43vh,480px);
+    min-height:0;
+    padding:clamp(18px,2.4vh,30px) 0 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    line-height:0.95;
+    box-sizing:border-box;
+  }
+  #selected-section .checks{margin-top:8px}
+}
+/* Keep descenders such as Nikolaj's j visible, and shift the name up
+   without changing the reserved space for the checkboxes. */
+@media (min-width:900px) and (orientation:landscape){
+  #selected-section .weeklead{
+    padding:0 0 32px;
+    line-height:1.13;
+    overflow:visible;
+  }
+}
 </style>
 </head>
 <body><header><div class="inner header-row"><div class="brand"><h1>🧹 Rengøringsplan</h1><p>Nikolaj · Jonas · Jacob · Fælles hver fjerde uge</p></div><nav class="tabs" aria-label="Sider"><button id="tab-week" class="tab active" type="button" aria-selected="true">Ugens rengøring</button><button id="tab-year" class="tab" type="button" aria-selected="false">Årsoversigt</button></nav></div></header>
 <main>
 <div class="page" id="page-week">
-<section class="panel" id="selected-section"><div class="topline"><div class="week-heading"><h2>Ugens rengøring</h2><span class="weekmeta" id="week-meta"></span><span class="week-role" id="week-role">Har ugen</span></div><div class="nav"><button type="button" id="prev" aria-label="Forrige uge">←</button><button type="button" id="today">Denne uge</button><button type="button" id="next" aria-label="Næste uge">→</button></div></div><div class="weeklead" id="week-title"></div><div class="muted" id="week-dates"></div><div class="checks" id="checks"><p>Brug knapperne til at sætte kryds.</p></div><section class="task-guide" id="task-guide" aria-label="Rengøringsopgaver">
+<section class="panel" id="selected-section"><div class="topline"><div class="week-heading"><h2>Ugens rengøring</h2><span class="weekmeta" id="week-meta"></span><span class="week-role" id="week-role">Har ugen</span><span class="muted" id="week-dates"></span></div><div class="nav"><button type="button" id="prev" aria-label="Forrige uge">←</button><button type="button" id="today">Denne uge</button><button type="button" id="next" aria-label="Næste uge">→</button></div></div><div class="weeklead" id="week-title"></div><div class="checks" id="checks"><p>Brug knapperne til at sætte kryds.</p></div><section class="task-guide" id="task-guide" aria-label="Rengøringsopgaver">
 <h3>Rengøringsopgaver</h3>
 <p><strong>Toilet:</strong> rengøring af toilet, gulv, vask, spejl, hylde og brugte klude (vask af bruseforhæng ved fælles)</p>
 <p><strong>Køkken:</strong> Vask af emhætte, borde + spisebord, køleskab, nye klude og affald også pap</p>
@@ -297,20 +359,29 @@ function makeButton(cls,text,click){const b=document.createElement('button');b.t
 
 function fitName(name){
   const el=$('week-title');
+  // Measure the ACTUAL rendered text rather than estimating with canvas.
+  // Safari on iPad may draw letters wider than canvas predicts.
   const width=el.clientWidth||el.parentElement.clientWidth;
   if(!width)return;
-  const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
-  if(!ctx)return;
-  const style=getComputedStyle(el);
-  ctx.font='950 100px '+style.fontFamily;
-  const measured=ctx.measureText(name).width-6.5*Math.max(0,name.length-1);
-  const size=Math.floor(Math.min(450,(width-12)*100/Math.max(1,measured)));
-  el.style.fontSize=Math.max(40,size)+'px';
-  // Safeguard for differences between canvas font metrics and actual iPad text rendering.
-  if(el.scrollWidth>el.clientWidth+2){
-    el.style.fontSize=Math.max(40,Math.floor(size*el.clientWidth/el.scrollWidth))+'px';
+  const range=document.createRange();
+  range.selectNodeContents(el);
+  const maxWidth=Math.max(50,width-30); // Keep a visible margin on both sides.
+  // The text must also fit vertically. Descenders (especially the 'j')
+  // extend below the baseline and must never overlap the checkbox row.
+  const landscape=window.matchMedia('(min-width:900px) and (orientation:landscape)').matches;
+  const usableHeight=landscape?Math.max(120,el.clientHeight-58):Infinity;
+  const maxFont=landscape?Math.min(450,usableHeight/1.13):450;
+  let low=36,high=maxFont;
+  for(let i=0;i<13;i++){
+    const mid=(low+high)/2;
+    el.style.fontSize=mid+'px';
+    const actualWidth=range.getBoundingClientRect().width;
+    if(actualWidth<=maxWidth)low=mid;
+    else high=mid;
   }
+  el.style.fontSize=Math.floor(low)+'px';
 }
+
 function renderWeek(){
  const info=iso(selected),name=cycle(selected),end=new Date(selected.getTime()+6*86400000);
  $('week-meta').textContent='Uge '+info.week;
@@ -341,9 +412,29 @@ function renderWeek(){
 }
 function renderYear(){$('year-label').textContent=year;const grid=$('year-grid');grid.replaceChildren();const total=Math.round((weekStart(year+1,1)-weekStart(year,1))/millis);let completed=0,partial=0;for(let w=1;w<=total;w++){const date=weekStart(year,w),s=status(date);if(s.kind==='complete')completed++;if(s.kind==='partial')partial++;const label=cycle(date);const box=makeButton('weekbox '+(s.kind==='none'?'':s.kind)+(date.getTime()===selected.getTime()?' selected':'')+(date.getTime()===monday(new Date()).getTime()?' thisweek':''),'',()=>{selected=new Date(date);render();showPage('week');window.scrollTo({top:0,behavior:'smooth'})});const n=document.createElement('span');n.className='num';n.textContent='Uge '+w;const person=document.createElement('span');person.className='who';person.textContent=label;const st=document.createElement('span');st.className='status';st.textContent=s.kind==='complete'?'✓ Færdig':s.kind==='partial'?s.count+'/'+s.total+' kryds':'○ Ikke færdig';box.append(n,person,st);box.setAttribute('aria-label',`Uge ${w}, ${label}, ${st.textContent}`);grid.appendChild(box)}$('year-summary').textContent=completed+' af '+total+' uger færdige'+(partial?' · '+partial+' delvist færdige':'')}
 function render(){year=iso(selected).year;renderWeek();renderYear()}
+// Return to the current week's large-name home view after one hour without interaction.
+const idleLimitMs=60*60*1000;
+let lastInteractionAt=Date.now();
+function markInteraction(){lastInteractionAt=Date.now()}
+['pointerdown','keydown','touchstart','wheel','scroll'].forEach(eventName=>{
+ window.addEventListener(eventName,markInteraction,{passive:true});
+});
+function checkIdleReturn(){
+ if(Date.now()-lastInteractionAt<idleLimitMs)return;
+ // Reset first so ongoing checks do not repeatedly jump the page.
+ lastInteractionAt=Date.now();
+ followCurrentWeek=true;
+ selected=monday(new Date());
+ lastRealMonday=dayString(selected);
+ render();
+ showPage('week');
+ window.scrollTo({top:0,left:0,behavior:'instant'});
+}
+setInterval(checkIdleReturn,30000);
+
 function showPage(page){const isWeek=page==='week';$('page-week').hidden=!isWeek;$('page-year').hidden=isWeek;$('tab-week').classList.toggle('active',isWeek);$('tab-year').classList.toggle('active',!isWeek);$('tab-week').setAttribute('aria-selected',String(isWeek));$('tab-year').setAttribute('aria-selected',String(!isWeek))}
 $('tab-week').addEventListener('click',()=>{showPage('week');fitName(cycle(selected))});
 $('tab-year').addEventListener('click',()=>showPage('year'));
-$('prev').addEventListener('click',()=>{followCurrentWeek=false;selected=new Date(selected.getTime()-millis);render()});$('next').addEventListener('click',()=>{followCurrentWeek=false;selected=new Date(selected.getTime()+millis);render()});$('today').addEventListener('click',()=>{followCurrentWeek=true;selected=monday(new Date());render()});$('year-prev').addEventListener('click',()=>{year--;renderYear()});$('year-next').addEventListener('click',()=>{year++;renderYear()});setInterval(()=>{const currentMonday=monday(new Date());const currentKey=dayString(currentMonday);if(currentKey!==lastRealMonday){lastRealMonday=currentKey;if(followCurrentWeek){selected=currentMonday;render();$('save-note').textContent='✓ Ugen er automatisk opdateret.'}else{renderYear()}}else{renderWeek()}},60000);window.addEventListener('resize',()=>fitName(cycle(selected)));document.addEventListener('visibilitychange',()=>{if(!document.hidden){const currentMonday=monday(new Date());if(dayString(currentMonday)!==lastRealMonday){lastRealMonday=dayString(currentMonday);if(followCurrentWeek)selected=currentMonday;render()}else renderWeek()}});render();
+$('prev').addEventListener('click',()=>{followCurrentWeek=false;selected=new Date(selected.getTime()-millis);render()});$('next').addEventListener('click',()=>{followCurrentWeek=false;selected=new Date(selected.getTime()+millis);render()});$('today').addEventListener('click',()=>{followCurrentWeek=true;selected=monday(new Date());render()});$('year-prev').addEventListener('click',()=>{year--;renderYear()});$('year-next').addEventListener('click',()=>{year++;renderYear()});setInterval(()=>{const currentMonday=monday(new Date());const currentKey=dayString(currentMonday);if(currentKey!==lastRealMonday){lastRealMonday=currentKey;if(followCurrentWeek){selected=currentMonday;render();$('save-note').textContent='✓ Ugen er automatisk opdateret.'}else{renderYear()}}else{renderWeek()}},60000);window.addEventListener('resize',()=>fitName(cycle(selected)));document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkIdleReturn();const currentMonday=monday(new Date());if(dayString(currentMonday)!==lastRealMonday){lastRealMonday=dayString(currentMonday);if(followCurrentWeek)selected=currentMonday;render()}else renderWeek()}});render();
 })();
 </script></body></html>
